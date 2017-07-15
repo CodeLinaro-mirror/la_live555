@@ -1385,10 +1385,12 @@ Boolean MediaSubsession::createSourceObjects(int useSpecialRTPoffset) {
 		   || strcmp(fCodecName, "T140") == 0 // T.140 text (RFC 4103)
 		   || strcmp(fCodecName, "DAT12") == 0 // 12-bit nonlinear audio (RFC 3190)
 		   || strcmp(fCodecName, "VND.ONVIF.METADATA") == 0 // 'ONVIF' 'metadata' (a XML document)
+		   || strcmp(fCodecName, "METADATA") == 0
 		   ) {
 	createSimpleRTPSource = True;
 	useSpecialRTPoffset = 0;
-	if (strcmp(fCodecName, "VND.ONVIF.METADATA") == 0) {
+	if (strcmp(fCodecName, "VND.ONVIF.METADATA") == 0
+		   || strcmp(fCodecName, "METADATA") == 0) {
 	  // This RTP payload format uses the RTP "M" bit to indicate the end of the content (a XML document):
 	  doNormalMBitRule = True;
 	}

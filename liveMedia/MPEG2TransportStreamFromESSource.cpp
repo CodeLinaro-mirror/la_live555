@@ -73,7 +73,7 @@ private:
 
 ////////// MPEG2TransportStreamFromESSource implementation //////////
 
-unsigned MPEG2TransportStreamFromESSource::maxInputESFrameSize = 100000; // bytes
+unsigned MPEG2TransportStreamFromESSource::maxInputESFrameSize = 200000; // bytes
 
 MPEG2TransportStreamFromESSource* MPEG2TransportStreamFromESSource
 ::createNew(UsageEnvironment& env) {
@@ -170,11 +170,13 @@ InputESSourceRecord
 InputESSourceRecord::~InputESSourceRecord() {
   Medium::close(fInputSource);
   delete[] fInputBuffer;
+  fInputBuffer = NULL;
   delete fNext;
 }
 
 void InputESSourceRecord::askForNewData() {
   if (fInputBufferInUse) return;
+  if (NULL == fInputBuffer) return;
 
   if (fInputBufferBytesAvailable == 0) {
     // Reset our buffer, by adding a simple PES header at the start:

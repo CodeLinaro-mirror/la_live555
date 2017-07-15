@@ -43,3 +43,66 @@ void MPEGVideoStreamParser::registerReadInterest(unsigned char* to,
   fLimit = to + maxSize;
   fNumTruncatedBytes = fSavedNumTruncatedBytes = 0;
 }
+
+void MPEGVideoStreamParser::setParseState() {
+  fSavedTo = fTo;
+  fSavedNumTruncatedBytes = fNumTruncatedBytes;
+  saveParserState();
+}
+
+void MPEGVideoStreamParser::saveByte(u_int8_t byte) {
+  if (fTo >= fLimit) { // there's no space left
+    ++fNumTruncatedBytes;
+    return;
+  }
+
+  *fTo++ = byte;
+}
+
+void MPEGVideoStreamParser::save4Bytes(u_int32_t word) {
+  if (fTo+4 > fLimit) { // there's no space left
+    fNumTruncatedBytes += 4;
+    return;
+  }
+
+  *fTo++ = word>>24; *fTo++ = word>>16; *fTo++ = word>>8; *fTo++ = word;
+}
+
+void MPEGVideoStreamParser::saveToNextCode(u_int32_t& curWord) {
+  saveByte(curWord>>24);
+  curWord = (curWord<<8)|get1Byte();
+  while ((curWord&0xFFFFFF00) != 0x00000100) {
+    if ((unsigned)(curWord&0xFF) > 1) {
+  // a sync word definitely doesn't begin anywhere in "curWord"
+  save4Bytes(curWord);
+  curWord = get4Bytes();
+    } else {
+  // a sync word might begin in "curWord", although not at its start
+  saveByte(curWord>>24);
+  unsigned char newByte = get1Byte();
+  curWord = (curWord<<8)|newByte;
+    }
+  }
+}
+
+void MPEGVideoStreamParser::skipToNextCode(u_int32_t& curWord) {
+  curWord = (curWord<<8)|get1Byte();
+  while ((curWord&0xFFFFFF00) != 0x00000100) {
+    if ((unsigned)(curWord&0xFF) > 1) {
+  // a sync word definitely doesn't begin anywhere in "curWord"
+  curWord = get4Bytes();
+    } else {
+  // a sync word might begin in "curWord", although not at its start
+  unsigned char newByte = get1Byte();
+  curWord = (curWord<<8)|newByte;
+    }
+  }
+}
+
+unsigned MPEGVideoStreamParser::curFrameSize() {
+  return fTo - fStartOfFrame;
+}
+
+unsigned MPEGVideoStreamParser::numTruncatedBytes() const {
+  return fNumTruncatedBytes;
+}
