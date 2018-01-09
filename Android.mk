@@ -3,6 +3,12 @@ LOCAL_PATH := $(call my-dir)
 include $(CLEAR_VARS)
 LOCAL_MODULE:= liblive555BasicUsageEnvironment
 LOCAL_MODULE_TAGS := optional eng debug
+
+# Enable libs/bins installation into vendor
+ifeq ($(TARGET_BOARD_PLATFORM),qcs605)
+LOCAL_VENDOR_MODULE := true
+endif #LOCAL_VENDOR_MODULE
+
 LOCAL_C_INCLUDES := $(LOCAL_PATH)/include \
 		$(LOCAL_PATH)/UsageEnvironment/include \
 		$(LOCAL_PATH)/groupsock/include \
@@ -25,6 +31,12 @@ include $(BUILD_SHARED_LIBRARY)
 include $(CLEAR_VARS)
 LOCAL_MODULE:= liblive555groupsock
 LOCAL_MODULE_TAGS := optional eng debug
+
+# Enable libs/bins installation into vendor
+ifeq ($(TARGET_BOARD_PLATFORM),qcs605)
+LOCAL_VENDOR_MODULE := true
+endif #LOCAL_VENDOR_MODULE
+
 LOCAL_C_INCLUDES := $(LOCAL_PATH)/include \
 		$(LOCAL_PATH)/UsageEnvironment/include \
 		$(LOCAL_PATH)/groupsock/include \
@@ -46,6 +58,12 @@ include $(BUILD_SHARED_LIBRARY)
 include $(CLEAR_VARS)
 LOCAL_MODULE:= liblive555Media
 LOCAL_MODULE_TAGS := optional eng debug
+
+# Enable libs/bins installation into vendor
+ifeq ($(TARGET_BOARD_PLATFORM),qcs605)
+LOCAL_VENDOR_MODULE := true
+endif #LOCAL_VENDOR_MODULE
+
 LOCAL_C_INCLUDES := $(LOCAL_PATH)/include \
 		$(LOCAL_PATH)/UsageEnvironment/include \
 		$(LOCAL_PATH)/groupsock/include \
