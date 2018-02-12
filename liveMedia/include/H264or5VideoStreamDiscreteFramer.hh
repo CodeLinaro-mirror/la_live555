@@ -49,6 +49,9 @@ protected:
                           unsigned durationInMicroseconds);
 
   virtual Boolean nalUnitEndsAccessUnit(u_int8_t nal_unit_type);
+
+  int getNextNALUnit(u_int8_t **_data, unsigned *_frameSize,
+                     u_int8_t **nalStart, unsigned *nalSize);
 };
 
 #endif
