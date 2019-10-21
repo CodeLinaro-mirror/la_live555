@@ -52,9 +52,13 @@ unsigned char* base64Decode(char const* in, unsigned inSize,
     haveInitializedBase64DecodeTable = True;
   }
 
-  unsigned char* out = (unsigned char*)strDupSize(in); // ensures we have enough space
+  size_t outSize = 0;
+  unsigned char* out = (unsigned char*)strDupSize(in, outSize); // ensures we have enough space
   int k = 0;
   int paddingCount = 0;
+  if (inSize != outSize) {
+    inSize = outSize;
+  }
   int const jMax = inSize - 3;
      // in case "inSize" is not a multiple of 4 (although it should be)
   for (int j = 0; j < jMax; j += 4) {
